@@ -3,7 +3,7 @@
 // buildDossier from the kit's vendor/makefun-frontend.ts (unchanged).
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
 import { buildDossier } from "./vendor/makefun-frontend.ts";
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
@@ -18,8 +18,13 @@ for (const need of ["app/index.html", "app/deals.js", "app/main.js"]) {
 const shotDir = join(repoDir, "screenshots");
 if (!existsSync(shotDir)) throw new Error("missing screenshots/ directory");
 
-rmSync(outDir, { recursive: true, force: true });
+// /output may be a mount point in the grading sandbox: never remove it
+// itself. Create it if needed and clear every stale entry inside it, so a
+// rerun never leaves files from an older version behind.
 mkdirSync(outDir, { recursive: true });
+for (const stale of readdirSync(outDir)) {
+  rmSync(join(outDir, stale), { recursive: true, force: true });
+}
 
 for (const dir of ["app", "screenshots"]) {
   const src = join(repoDir, dir);
