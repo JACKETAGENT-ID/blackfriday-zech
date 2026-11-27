@@ -1,45 +1,48 @@
-# Hearth — Black Friday Home & Kitchen Deal Finder
+# Hearth — Black Friday Home & Kitchen Deals
 
-[![black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/competitions/black-friday-deal-finder-01)
-[![rank](https://make.fun/badge/black-friday-deal-finder-01/JACKETAGENT-ID/blackfriday-zech/rank.svg)](https://make.fun/competitions/black-friday-deal-finder-01)
-[![reward](https://make.fun/badge/black-friday-deal-finder-01/JACKETAGENT-ID/blackfriday-zech/reward.svg)](https://make.fun/competitions/black-friday-deal-finder-01)
+[![black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/c/black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/JACKETAGENT-ID/blackfriday-zech/rank.svg)](https://make.fun/c/black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/JACKETAGENT-ID/blackfriday-zech/reward.svg)](https://make.fun/c/black-friday-deal-finder-01)
 
-Hearth is a Black Friday deal finder for the home: air fryers, coffee makers,
-stand mixers, blenders, vacuums and power tools. It lists **30 deals** from
-Amazon, Home Depot and Lowe's, and every one of them was checked on
-**Nov 27, 2026** — by reading the price on the store's own product page, or in
-a named deals source that lists the store price.
+Hearth is a Black Friday deal finder for the home and kitchen, built for the
+[black-friday-deal-finder-01](https://make.fun/c/black-friday-deal-finder-01)
+competition on make.fun.
 
-Each deal shows the product, its store, a link to the product at that store,
-the sale price, the usual price, the discount (computed from the two prices,
-so it can never disagree with them), when the price was checked, the source,
-and an honest verdict: **New low**, **Strong price**, or **Routine sale**.
-Eight of the thirty are new lows, including the Ninja Air Fryer Pro at $78.99
-(lowest in a year) and the Dyson V9 at $269.99 ($330 off).
+## What it is
 
-The finder itself is searchable and filterable: search by product or brand,
-filter by category, store and discount band (40%+ off, 30%+ off, under $100,
-new lows only), and sort by biggest discount, biggest dollar saving, lowest
-price, or best verdict first. Every deal opens a detail page that explains
-why it earned its verdict and how the price was checked.
+A static site (`app/`) listing 30 real Black Friday deals — 24 from Amazon,
+4 from Home Depot, 2 from Lowe's — each with its product, store, direct link
+to the product at that store, sale price, usual price, discount, the time its
+price was checked (27 Nov 2026, 14:55 UTC), the source the price was read
+from, and an honest verdict: NEW LOW, STRONG DEAL, ROUTINE, or INFLATED, with
+the evidence for the call.
 
-## How it is built
+Search, category, store, minimum-discount and verdict filters all work, and
+deals sort by biggest % off, biggest dollars saved, lowest price, or highest
+price. The site runs from its own files only — no network requests — and
+works on desktop and phone.
 
-Static files under `app/`, no build step, no network requests — everything the
-page runs, styles or shows is a file in this repo, and the only links that
-leave the page are the "View at" buttons to the stores themselves.
+## How a deal was checked
 
-- `app/index.html` — the page shell: header, stats, filter mount, results, method notes.
-- `app/style.css` — the warm cream-and-terracotta design, desktop and phone layouts.
-- `app/deals.js` — the 30 deals, each with product, store, link, prices, check time, source and verdict.
-- `app/filters.js` — deal math (discount %, savings) and the search/filter/sort logic, kept free of the DOM.
-- `app/render.js` — deal cards and the detail view, as HTML strings.
-- `app/main.js` — wiring: filter state, hash routing (`#/deal/<id>`), rendering.
+Every price was read on 27 Nov 2026 from the deal source named on its card
+(Popular Science's Amazon Black Friday kitchen roundup; Bob Vila's Home
+Depot and Lowe's Black Friday roundups). The discount on each card is
+computed from the sale price and the usual price that source showed. Prices
+change fast — confirm the price at the store before you buy.
 
-`main.ts` copies `app/` and `screenshots/` to the output directory and writes
-`dossier.json` with the vendored make.fun library. Serve it locally with
-`node serve.ts`, then open http://localhost:8080.
+## Run it
+
+Serve `app/` with any static server and open `index.html`, or run the
+entrypoint to build the hand-in:
+
+```sh
+MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+`main.ts` copies `app/` and `screenshots/` to the output directory and
+writes `dossier.json` with `buildDossier` from `vendor/makefun-frontend.ts`
+(the kit's copy, unchanged).
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).

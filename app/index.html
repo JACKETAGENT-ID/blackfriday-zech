@@ -1,43 +1,80 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearth — Black Friday Home &amp; Kitchen Deal Finder</title>
-<meta name="description" content="30 verified Black Friday deals on air fryers, coffee makers, mixers, vacuums and power tools — every price checked Nov 27, 2026, with an honest verdict on each one.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4552d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23faf6ef' font-family='Georgia'%3EH%3C/text%3E%3C/svg%3E">
+<title>Hearth — Black Friday Home &amp; Kitchen Deals</title>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
-    <p class="kicker">Black Friday 2026 · Home, Kitchen &amp; Appliances</p>
+  <div class="hero-inner">
     <h1>Hearth</h1>
-    <p class="tag">The deals worth your money — and the ones that aren't. Every price on this page was checked on Nov 27, 2026, and every deal carries its store link, its usual price, and an honest verdict.</p>
-    <p class="checked" id="checked-line"></p>
+    <p class="tagline">Black Friday deals for the home and kitchen — every price checked today, with an honest verdict on each one.</p>
+    <div class="stats">
+      <span id="stat-deals">30 deals</span>
+      <span id="stat-new">4 new lows</span>
+      <span id="stat-best">up to 61% off</span>
+      <span id="stat-saved">total savings</span>
+    </div>
+    <p class="checked-line" id="checked-line">Every price checked 27 Nov 2026, 14:55 UTC.</p>
   </div>
 </header>
-
-<main class="wrap">
-  <section id="stats" class="stats" aria-label="Deal summary"></section>
-  <section id="filters" class="filters" aria-label="Search and filters"></section>
-  <section id="results" aria-live="polite"></section>
-
-  <section class="method">
-    <h2>How a deal earns its verdict</h2>
-    <ul>
-      <li><span class="chip chip-new-low">New low</span> — the lowest price seen in the last 90 days or more.</li>
-      <li><span class="chip chip-strong">Strong price</span> — a genuinely good price, well below the usual price.</li>
-      <li><span class="chip chip-routine">Routine sale</span> — a sale, but it matches an earlier sale price. Fine if you need it now, not a reason to rush.</li>
-    </ul>
-    <p>Each deal was checked in person on Nov 27, 2026 — either by reading the price on the store's own product page (all six power-tool deals) or in a named deals source that lists the store price. The discount shown is always computed from the sale price and the usual price, so the two can never disagree. Prices move fast on Black Friday: click through to the store to confirm before you buy.</p>
-    <p class="small">Stores covered: Amazon, Home Depot, Lowe's. This page makes no network requests of its own — everything you see is in these files, and the only links that leave the page are the "View at" buttons to the stores themselves.</p>
-  </section>
+<main>
+  <div class="controls">
+    <label>Search <input id="q" type="search" placeholder="Try “mixer” or “Ninja”…"></label>
+    <label>Category
+      <select id="category">
+        <option>All</option>
+        <option>Kitchen appliances</option>
+        <option>Cookware &amp; knives</option>
+        <option>Tools &amp; workshop</option>
+        <option>Home appliances</option>
+      </select>
+    </label>
+    <label>Store
+      <select id="store">
+        <option>All</option>
+        <option>Amazon</option>
+        <option>Home Depot</option>
+        <option>Lowe's</option>
+      </select>
+    </label>
+    <label>Min. discount
+      <select id="minpct">
+        <option value="0">Any</option>
+        <option value="20">20% off +</option>
+        <option value="30">30% off +</option>
+        <option value="40">40% off +</option>
+        <option value="50">50% off +</option>
+      </select>
+    </label>
+    <label>Verdict
+      <select id="signal">
+        <option>All</option>
+        <option>NEW LOW</option>
+        <option>STRONG DEAL</option>
+        <option>ROUTINE</option>
+        <option>INFLATED</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="pct">Biggest % off</option>
+        <option value="saved">Biggest $ saved</option>
+        <option value="low">Lowest price</option>
+        <option value="high">Highest price</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p id="count">30 deals shown</p>
+  <div id="grid"></div>
 </main>
-
-<footer class="wrap">
-  <p>Hearth — a Black Friday finder for the home. Prices checked Nov 27, 2026. Not affiliated with Amazon, Home Depot, Lowe's, or any brand listed.</p>
+<footer>
+  <h2>How Hearth checks a deal</h2>
+  <p>Each price on this page was read on 27 Nov 2026 from the deal source named on its card — a store roundup that names the store and shows the sale price beside the usual price. The discount on every card is computed from those two prices. A <strong>NEW LOW</strong> is the deepest cut in today's check; <strong>STRONG DEAL</strong> is 33% or more off list; <strong>ROUTINE</strong> is the ordinary recurring sale price; <strong>INFLATED</strong> means the sale is measured against a list price the item rarely sells at. Prices change fast — confirm the price at the store before you buy.</p>
 </footer>
+<script type="module" src="main.js"></script>
 </body>
 </html>
